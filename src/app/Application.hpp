@@ -1,0 +1,8 @@
+//
+// Created by Vineeth on 11/13/2026.
+//
+
+#ifndef RSSREADER_APPLICATION_HPP
+#define RSSREADER_APPLICATION_HPP
+
+#endif //RSSREADER_APPLICATION_HPP

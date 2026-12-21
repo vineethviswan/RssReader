@@ -76,3 +76,12 @@ Testing/
 # CMake generated files
 CMakeFiles/
 cmake-build-*/
+
+# Backup files
+backup/*
+
+# SQLite databases and FetchContent cache
+*.db
+*.db-wal
+*.db-shm
+_deps/

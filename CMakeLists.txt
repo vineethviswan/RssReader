@@ -1,38 +1,25 @@
 cmake_minimum_required(VERSION 3.28)
-project(RssReader LANGUAGES CXX)
+project(rss_reader VERSION 0.1.0 LANGUAGES C CXX)
 
-include(FetchContent)
-include(CTest)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Fetch GoogleTest
-FetchContent_Declare(
-  googletest
-  GIT_REPOSITORY https://github.com/google/googletest.git
-  GIT_TAG v1.15.2
-)
-# Prevent overriding the parent project's compiler/linker settings
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(googletest)
+option(RSS_BUILD_TESTS        "Build unit/integration tests" ON)
+option(RSS_STATIC_RUNTIME     "Link libgcc/libstdc++/winpthread statically" ON)
+option(RSS_WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
+option(RSS_USE_SYSTEM_CURL    "Use find_package(CURL) instead of FetchContent (fallback)" OFF)
 
-add_executable(rss src/main.cpp)
-target_include_directories(rss PRIVATE ${PROJECT_SOURCE_DIR}/inc)
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
+include(CheckToolchain)
+include(CompilerWarnings)
+include(Dependencies)
 
-function(configure_project_target target)
-    target_compile_features(${target} PRIVATE cxx_std_23)
-    if(MSVC)
-        target_compile_options(${target} PRIVATE /W4 /permissive-)
-    else()
-        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
-    endif()
-endfunction()
+add_subdirectory(src)
 
-configure_project_target(rss)
-
-if(BUILD_TESTING)
-    add_executable(rss_tests tests/LoggerTests.cpp)
-    target_include_directories(rss_tests PRIVATE ${PROJECT_SOURCE_DIR}/inc)
-    target_link_libraries(rss_tests PRIVATE GTest::gtest GTest::gtest_main)
-    configure_project_target(rss_tests)
-    add_test(NAME rss_tests COMMAND rss_tests)
+if(RSS_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
 endif()
-
