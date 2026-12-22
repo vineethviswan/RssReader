@@ -1,6 +1,6 @@
 #include <curl/curl.h>
 #include <fmt/core.h>
-#include <nlohmann/json.hpp>
+#include <json/json.hpp>
 #include <pugixml.hpp>
 #include <spdlog/sinks/basic_file_sink.h>
 #include <spdlog/spdlog.h>

@@ -3,14 +3,16 @@ add_library(rss_core STATIC
     utils/String.cpp
     utils/Url.cpp
     utils/FileSystem.cpp
+    "${PROJECT_SOURCE_DIR}/vendor/json/json.hpp"
+    "${PROJECT_SOURCE_DIR}/vendor/httplib/httplib.h"
 )
 
 target_include_directories(rss_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(rss_core PUBLIC
     fmt::fmt
     spdlog::spdlog
+    rss_vendor
     sqlite3
-    nlohmann_json::nlohmann_json
     pugixml::pugixml
     CURL::libcurl
 )
@@ -22,7 +24,7 @@ target_compile_definitions(rss_core PUBLIC
 )
 rss_set_warnings(rss_core)
 
-add_executable(rss Main.cpp)
+add_executable(rss Main.cpp app/Application.hpp)
 target_link_libraries(rss PRIVATE rss_core)
 rss_set_warnings(rss)
 

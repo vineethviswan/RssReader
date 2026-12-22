@@ -1,5 +1,8 @@
 include(FetchContent)
 
+add_library(rss_vendor INTERFACE)
+target_include_directories(rss_vendor SYSTEM INTERFACE "${PROJECT_SOURCE_DIR}/vendor")
+
 # Silence third-party configure-time warnings and status noise (errors still show).
 set(_rss_saved_fetchcontent_quiet "${FETCHCONTENT_QUIET}")
 set(_rss_saved_suppress_dev "${CMAKE_SUPPRESS_DEVELOPER_WARNINGS}")
@@ -50,13 +53,6 @@ FetchContent_Declare(spdlog
     GIT_TAG v1.14.1
     SYSTEM)
 
-# --- nlohmann_json ---
-set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
-FetchContent_Declare(json
-    GIT_REPOSITORY https://github.com/nlohmann/json.git
-    GIT_TAG v3.11.3
-    SYSTEM)
-
 # --- pugixml ---
 FetchContent_Declare(pugixml
     GIT_REPOSITORY https://github.com/zeux/pugixml.git
@@ -93,7 +89,7 @@ else()
     find_package(CURL REQUIRED)
 endif()
 
-FetchContent_MakeAvailable(fmt spdlog json pugixml sqlite3_src)
+FetchContent_MakeAvailable(fmt spdlog pugixml sqlite3_src)
 
 add_library(sqlite3 STATIC ${sqlite3_src_SOURCE_DIR}/sqlite3.c)
 target_include_directories(sqlite3 SYSTEM PUBLIC ${sqlite3_src_SOURCE_DIR})
